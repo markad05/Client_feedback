@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Feedback</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h1>🗨️ Client Feedback</h1>
+    <p class="subtitle">We value your thoughts. Please share your feedback below.</p>
+    <form id="feedbackForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Your name..." required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="Your email..." required>
+
+      <label for="feedback">Your Feedback</label>
+      <textarea id="feedback" name="feedback" rows="5" placeholder="Write your feedback here..." required></textarea>
+
+      <button type="submit">Submit Feedback</button>
+    </form>
+    <p id="thankYouMessage" class="hidden">✅ Thank you for your feedback!</p>
+  </div>
+
+  <script>
+    document.getElementById('feedbackForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      document.getElementById('thankYouMessage').classList.remove('hidden');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
